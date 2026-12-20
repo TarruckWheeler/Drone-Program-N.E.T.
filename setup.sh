@@ -1,12 +1,16 @@
 #!/bin/bash
+set -euo pipefail
+unset CDPATH
 
-# Drone Program N.E.T - Complete Setup Script
-echo "Setting up Drone Program N.E.T project structure..."
-
-# Navigate to your repository (assuming you're already in it)
-# If not, uncomment and modify the next two lines:
-# git clone https://github.com/TarruckWheeler/Drone-Program-N.E.T.git
-# cd Drone-Program-N.E.T
+if (( $# )); then
+  echo "Usage: bash setup.sh" >&2
+  exit 2
+fi
+if ! command -v dotnet >/dev/null; then
+  echo "Install the .NET SDK with the WPF template before running setup." >&2
+  exit 1
+fi
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 # Create main directory structure
 echo "Creating directory structure..."
@@ -92,8 +96,4 @@ dotnet add package Newtonsoft.Json
 cd ../..
 
 echo "Project structure created successfully!"
-echo "Next steps:"
-echo "1. Add the provided C# code files to appropriate directories"
-echo "2. Commit and push to GitHub"
-echo "3. Set up branch protection rules on GitHub"
-echo "4. Start developing your drone control features!"
+echo "Run dotnet build and dotnet test from the repository root."
