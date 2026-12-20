@@ -1,0 +1,37 @@
+name: Windows setup
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Select .NET 10 for the generated solution
+        run: |
+          dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+          dotnet --version
+      - name: Test setup error handling
+        run: bash tests/test_setup.sh
+      - name: Generate the solution and project references
+        run: bash setup.sh
+      - name: Build all projects including WPF
+        run: dotnet build --configuration Release
+      - name: Run unit and integration tests
+        run: dotnet test --configuration Release --no-build --verbosity normal
