@@ -1,12 +1,16 @@
 #!/bin/bash
+set -euo pipefail
+unset CDPATH
 
-# Drone Program N.E.T - Complete Setup Script
-echo "Setting up Drone Program N.E.T project structure..."
-
-# Navigate to your repository (assuming you're already in it)
-# If not, uncomment and modify the next two lines:
-# git clone https://github.com/TarruckWheeler/Drone-Program-N.E.T.git
-# cd Drone-Program-N.E.T
+if (( $# )); then
+  echo "Usage: bash setup.sh" >&2
+  exit 2
+fi
+if ! command -v dotnet >/dev/null; then
+  echo "Install the .NET SDK with the WPF template before running setup." >&2
+  exit 1
+fi
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 # Create main directory structure
 echo "Creating directory structure..."
@@ -18,35 +22,15 @@ mkdir -p docs
 mkdir -p scripts
 mkdir -p .github/workflows
 
-# Create solution file
-echo "Creating solution file..."
-dotnet new sln -n Drone-Program-N.E.T
-
-# Create DroneCore class library
-echo "Creating DroneCore project..."
-cd src/DroneCore
-dotnet new classlib -n DroneCore
-cd ../..
-
-# Create DroneUI WPF project
-echo "Creating DroneUI project..."
-cd src/DroneUI
-dotnet new wpf -n DroneUI
-cd ../..
-
-# Create DroneAPI Web API project
-echo "Creating DroneAPI project..."
-cd src/DroneAPI
-dotnet new webapi -n DroneAPI
-cd ../..
-
-# Create test projects
-echo "Creating test projects..."
-cd tests/DroneCore.Tests
-dotnet new xunit -n DroneCore.Tests
-cd ../Integration.Tests
-dotnet new xunit -n Integration.Tests
-cd ../..
+# Give each template an explicit destination. With just -n, the SDK can
+# create a second directory with the project name inside the first one.
+echo "Creating the solution and projects..."
+dotnet new sln -n Drone-Program-N.E.T --output .
+dotnet new classlib -n DroneCore --output src/DroneCore
+dotnet new wpf -n DroneUI --output src/DroneUI
+dotnet new webapi -n DroneAPI --output src/DroneAPI
+dotnet new xunit -n DroneCore.Tests --output tests/DroneCore.Tests
+dotnet new xunit -n Integration.Tests --output tests/Integration.Tests
 
 # Add all projects to solution
 echo "Adding projects to solution..."
@@ -92,8 +76,4 @@ dotnet add package Newtonsoft.Json
 cd ../..
 
 echo "Project structure created successfully!"
-echo "Next steps:"
-echo "1. Add the provided C# code files to appropriate directories"
-echo "2. Commit and push to GitHub"
-echo "3. Set up branch protection rules on GitHub"
-echo "4. Start developing your drone control features!"
+echo "Run dotnet build and dotnet test from the repository root."

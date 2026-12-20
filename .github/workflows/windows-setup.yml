@@ -1,0 +1,46 @@
+name: Windows setup
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # The repository name ends in a dot. Windows cannot use the default
+      # workspace path reliably, so check out the exact event commit in temp.
+      - name: Check out the proposed commit
+        working-directory: ${{ runner.temp }}
+        run: |
+          git init drone
+          cd drone
+          git fetch --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Select the hosted .NET 10 SDK
+        working-directory: ${{ runner.temp }}/drone
+        run: |
+          dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+          dotnet --version
+      - name: Test setup error handling
+        working-directory: ${{ runner.temp }}/drone
+        run: bash tests/test_setup.sh
+      - name: Generate the solution and project references
+        working-directory: ${{ runner.temp }}/drone
+        run: bash setup.sh
+      - name: Build all projects including WPF
+        working-directory: ${{ runner.temp }}/drone
+        run: dotnet build --configuration Release
+      - name: Run unit and integration tests
+        working-directory: ${{ runner.temp }}/drone
+        run: dotnet test --configuration Release --no-build --verbosity normal

@@ -1,119 +1,47 @@
-Drone Program N.E.T
-A comprehensive .NET-based drone control and management system supporting multiple communication protocols, real-time telemetry, and autonomous flight capabilities.
-🚁 Features
+# Drone Program N.E.T.
 
-Real-time Drone Control: Manual and autonomous flight modes
-Multi-Protocol Support: MAVLink, serial, and custom communication protocols
-Live Telemetry: Real-time sensor data monitoring and logging
-Mission Planning: Waypoint-based autonomous missions
-Safety Systems: Geofencing, emergency procedures, and fail-safes
-Cross-Platform: Runs on Windows, macOS, and Linux
-Modular Architecture: Extensible design for different drone types
+This repository contains a Bash script that generates a .NET solution for drone software development. The generated projects contain template code. **Do not use them to control an aircraft.**
 
-🏗️ Project Structure
-Drone-Program-N.E.T/
-├── src/
-│   ├── DroneCore/           # Core drone logic and models
-│   │   ├── Models/          # Data models and DTOs
-│   │   ├── Controllers/     # Main drone control logic
-│   │   ├── Communication/   # Protocol handlers
-│   │   └── FlightControl/   # Flight algorithms
-│   ├── DroneUI/            # WPF user interface
-│   └── DroneAPI/           # REST API for remote control
-├── tests/                  # Unit and integration tests
-├── docs/                   # Documentation
-└── scripts/               # Build and deployment scripts
-🚀 Quick Start
-Prerequisites
+## Generate the solution
 
-.NET 6.0 or higher
-Visual Studio 2022 or VS Code
-Git
+Use Git Bash on Windows with Git, the .NET 10 SDK with the WPF template, and access to NuGet. The desktop project uses [Windows Presentation Foundation](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/).
 
-Installation
+```bash
+git clone https://github.com/TarruckWheeler/Drone-Program-N.E.T..git drone-program
+cd drone-program
+bash setup.sh
+dotnet build
+dotnet test
+```
 
-Clone the repository
-bashgit clone https://github.com/TarruckWheeler/Drone-Program-N.E.T.git
-cd Drone-Program-N.E.T
+Run setup once in a clean checkout. It writes projects into this repository and adds project references and NuGet packages. It takes no arguments and performs no GitHub operations. If a command fails, review its output and any partially generated files before retrying.
 
-Build the solution
-bashdotnet build
+## Generated projects
 
-Run the UI application
-bashcd src/DroneUI
-dotnet run
+| Directory | Purpose |
+| --- | --- |
+| `src/DroneCore` | Class library with folders for models, controllers, communication and flight control |
+| `src/DroneUI` | WPF desktop application |
+| `src/DroneAPI` | ASP.NET Core web API |
+| `tests/DroneCore.Tests` | xUnit tests for the core library |
+| `tests/Integration.Tests` | xUnit tests referencing the core library and API |
 
-Run the API (optional)
-bashcd src/DroneAPI
-dotnet run
+Run the desktop template with `dotnet run --project src/DroneUI` or the API template with `dotnet run --project src/DroneAPI`. Run just the core tests with `dotnet test tests/DroneCore.Tests`.
 
+Run `bash tests/test_setup.sh` to check how the script handles failed commands using a simulated .NET CLI. Run the build and test commands above on Windows to validate the actual templates.
 
-First Flight
+## Planned work
 
-Connect your drone via USB/Serial or WiFi
-Open the DroneUI application
-Configure connection settings
-Arm the drone and perform pre-flight checks
-Take off and enjoy flying!
+The project aims to support MAVLink, serial and network communication, telemetry, mission planning, geofencing and emergency procedures. The setup script only creates the development structure. Flight logic, hardware integration and safety validation remain future work.
 
-🔧 Configuration
-Connection Settings
-The application supports multiple connection types:
+## Contributing
 
-Serial/USB: Direct connection via COM port
-TCP/IP: Network connection for WiFi-enabled drones
-MAVLink: Standard drone communication protocol
+Open an issue for bugs or feature proposals. Develop changes on a branch and include test results in your pull request.
 
-Safety Configuration
-Configure safety parameters in appsettings.json:
-json{
-  "SafetySettings": {
-    "MaxAltitude": 120,
-    "GeofenceRadius": 500,
-    "LowBatteryThreshold": 20,
-    "EnableEmergencyLanding": true
-  }
-}
-🧪 Testing
-Run all tests:
-bashdotnet test
-Run specific test project:
-bashdotnet test tests/DroneCore.Tests
-📖 Documentation
+## Acknowledgments
 
-Getting Started Guide
-API Reference
-Communication Protocols
-Safety Guidelines
+Thanks to the MAVLink, .NET and drone development communities.
 
-🤝 Contributing
+## License
 
-Fork the repository
-Create a feature branch (git checkout -b feature/amazing-feature)
-Commit your changes (git commit -m 'Add amazing feature')
-Push to the branch (git push origin feature/amazing-feature)
-Open a Pull Request
-
-⚠️ Safety Notice
-IMPORTANT: This software controls potentially dangerous equipment. Always:
-
-Test in a safe, open area
-Follow local aviation regulations
-Maintain visual line of sight with your drone
-Have emergency stop procedures ready
-Never fly over people or property without permission
-Ensure batteries are properly charged and secured
-
-📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
-🙏 Acknowledgments
-
-MAVLink protocol developers
-.NET community
-Drone development community
-
-📞 Support
-
-Create an Issue for bug reports
-Start a Discussion for questions
-Check the Wiki for detailed guides
+[MIT](LICENSE)
