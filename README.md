@@ -4,7 +4,7 @@ This repository contains a Bash script that generates a .NET solution for drone 
 
 ## Generate the solution
 
-Use Git Bash on Windows with Git, a .NET SDK that includes the WPF template, and access to NuGet. The desktop project uses [Windows Presentation Foundation](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/).
+Use Git Bash on Windows with Git, the .NET 10 SDK with the WPF template, and access to NuGet. The desktop project uses [Windows Presentation Foundation](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/overview/).
 
 ```bash
 git clone https://github.com/TarruckWheeler/Drone-Program-N.E.T..git drone-program

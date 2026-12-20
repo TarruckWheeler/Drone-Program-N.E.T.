@@ -22,35 +22,15 @@ mkdir -p docs
 mkdir -p scripts
 mkdir -p .github/workflows
 
-# Create solution file
-echo "Creating solution file..."
-dotnet new sln -n Drone-Program-N.E.T
-
-# Create DroneCore class library
-echo "Creating DroneCore project..."
-cd src/DroneCore
-dotnet new classlib -n DroneCore
-cd ../..
-
-# Create DroneUI WPF project
-echo "Creating DroneUI project..."
-cd src/DroneUI
-dotnet new wpf -n DroneUI
-cd ../..
-
-# Create DroneAPI Web API project
-echo "Creating DroneAPI project..."
-cd src/DroneAPI
-dotnet new webapi -n DroneAPI
-cd ../..
-
-# Create test projects
-echo "Creating test projects..."
-cd tests/DroneCore.Tests
-dotnet new xunit -n DroneCore.Tests
-cd ../Integration.Tests
-dotnet new xunit -n Integration.Tests
-cd ../..
+# Give each template an explicit destination. With just -n, the SDK can
+# create a second directory with the project name inside the first one.
+echo "Creating the solution and projects..."
+dotnet new sln -n Drone-Program-N.E.T --output .
+dotnet new classlib -n DroneCore --output src/DroneCore
+dotnet new wpf -n DroneUI --output src/DroneUI
+dotnet new webapi -n DroneAPI --output src/DroneAPI
+dotnet new xunit -n DroneCore.Tests --output tests/DroneCore.Tests
+dotnet new xunit -n Integration.Tests --output tests/Integration.Tests
 
 # Add all projects to solution
 echo "Adding projects to solution..."
